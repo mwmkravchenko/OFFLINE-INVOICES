@@ -1,0 +1,15 @@
+{
+  "name": "offline-invoices",
+  "version": "1.0.0",
+  "description": "Offline invoicing app for your phone (PWA). Data stays on the device.",
+  "license": "MIT",
+  "author": "Mark Kravchenko",
+  "private": true,
+  "scripts": {
+    "start": "cd app && python3 -m http.server 8080",
+    "test": "node test/run-tests.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

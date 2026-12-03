@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2b3a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Offline Invoices</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header id="top">
+    <button id="backBtn" class="icon-btn" aria-label="Back" hidden>&#8592;</button>
+    <h1 id="title">Invoices</h1>
+  </header>
+  <div id="banner" hidden></div>
+  <main id="view" tabindex="-1"></main>
+  <nav id="tabs">
+    <a href="#/invoices" data-tab="invoices"><span>&#128196;</span>Invoices</a>
+    <a href="#/estimates" data-tab="estimates"><span>&#128221;</span>Estimates</a>
+    <a href="#/clients" data-tab="clients"><span>&#128101;</span>Clients</a>
+    <a href="#/more" data-tab="more"><span>&#9881;</span>More</a>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/fflate.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

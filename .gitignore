@@ -1,0 +1,12 @@
+# test output (PDFs, screenshots, backups made by the tests)
+test-output/
+generic-test/
+# dependencies
+node_modules/
+# never commit real business or client data
+private/
+*.backup.json
+invoices-backup-*
+*.pdf
+!test/fixtures/*.pdf
+.DS_Store
