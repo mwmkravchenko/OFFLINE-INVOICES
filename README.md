@@ -4,6 +4,37 @@ A simple invoicing app for your phone. Make invoices and estimates, keep a clien
 
 Made for small Canadian businesses and sole proprietors, but any business can use it.
 
+## Install on your phone
+
+First open the app's web address (wherever it is hosted; see "Host it yourself" below to put up your own copy). Then add it to your home screen:
+
+**Android, Firefox**
+1. Open the site in Firefox.
+2. Tap the menu (three dots).
+3. Tap **More** if you don't see the next option.
+4. Tap **Add app to Home screen**.
+5. Tap **Add**.
+
+**Android, Chrome**
+1. Open the site in Chrome.
+2. Tap the menu (three dots).
+3. Tap **Add to Home screen** or **Install app**.
+4. Tap **Install**.
+
+**iPhone, Safari**
+1. Open the site in Safari.
+2. Tap **Share** (the square with an arrow pointing up).
+3. Tap **Add to Home Screen**, then **Add**.
+
+**Computer, Chrome or Edge**
+1. Open the site.
+2. Click the install icon at the right end of the address bar.
+3. Click **Install**.
+
+Open it from the home screen. The first screen asks for your business details.
+
+**Your data lives only on that device, in that browser.** Nothing is sent to a server. Back up regularly (More → Back up / restore) and keep the file somewhere safe, such as Google Drive or Proton Drive. In Firefox the backup is saved to Downloads instead of opening the share sheet.
+
 ## What it does
 
 - Invoices and estimates, with one tap to turn an estimate into an invoice
@@ -20,12 +51,11 @@ Made for small Canadian businesses and sole proprietors, but any business can us
 - Import clients (CSV) and an Invoice Simple summary export
 - Backups through the share sheet
 
-## Install on an Android phone
+## Host it yourself
 
 1. Put the `app/` folder on any https web host (for example GitHub Pages, Cloudflare Pages or Netlify). There is no build step.
-2. Open the address in Chrome on the phone.
-3. Tap the menu (three dots), then **Install app** (or **Add to Home screen**).
-4. Open it from the home screen. The first screen asks for your business details: name, tax number, address, logo, payment info, tax province, currency and invoice numbering. You can change all of it later under More → Settings.
+2. Open the address on the phone and add it to the home screen (see "Install on your phone" above).
+3. Open it from the home screen. The first screen asks for your business details: name, tax number, address, logo, payment info, tax province, currency and invoice numbering. You can change all of it later under More → Settings.
 
 After the first load it works with no signal.
 

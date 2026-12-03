@@ -1,5 +1,5 @@
 /* Offline cache for the app shell. Bump VERSION whenever any file changes. */
-const VERSION = 'offline-invoices-v1.0.0';
+const VERSION = 'offline-invoices-v1.0.1';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/core.js', './js/pdf.js', './js/db.js', './js/app.js',

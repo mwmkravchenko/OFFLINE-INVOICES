@@ -757,19 +757,24 @@
   function viewImport() {
     setTop('Import', '#/more'); setTab('more'); showBanner(false);
     view.innerHTML = '<div class="card"><div class="big">Clients</div><p class="muted small">CSV with columns name, email, phone, address, notes — or a JSON list. Duplicates (same name and email) are skipped.</p>' +
-      '<button class="btn primary block" id="ic">Pick clients file</button></div>' +
+      '<button class="btn primary block" id="ic">Pick clients file</button><div id="resc"></div></div>' +
       '<div class="card"><div class="big">Invoice Simple history</div><p class="muted small">The Invoice Summary CSV exported from Invoice Simple. Kept as read-only history for reports.</p>' +
-      '<button class="btn primary block" id="ih">Pick summary CSV</button></div><div id="res"></div>';
+      '<button class="btn primary block" id="ih">Pick summary CSV</button><div id="res"></div></div>';
     $('#ic').onclick = async () => {
       const f = await pickFile('.csv,.json,.txt,text/csv,application/json,text/plain'); if (!f) return;
-      try { const r = await importClients(f); $('#res').innerHTML = '<div class="card big">Added ' + r.added + ' clients' + (r.skipped ? ', skipped ' + r.skipped : '') + '</div>'; }
-      catch (e) { toast('Import failed: ' + e.message, 5000); }
+      try {
+        const r = await importClients(f);
+        const total = (await DB.all('clients')).length;
+        const msg = 'Added ' + r.added + ' clients' + (r.skipped ? ', skipped ' + r.skipped + ' already there' : '') + '. You now have ' + total + ' clients.';
+        $('#resc').innerHTML = '<div class="big" style="margin-top:12px">' + esc(msg) + '</div>'; toast(msg, 5000);
+      } catch (e) { toast('Import failed: ' + e.message, 5000); }
     };
     $('#ih').onclick = async () => {
       const f = await pickFile('.csv,text/csv,text/plain'); if (!f) return;
       try {
         const r = await importSummary(f);
-        $('#res').innerHTML = '<div class="card"><div class="big">Imported ' + r.count + ' invoices</div><div class="muted">Highest number ' + r.max +
+        toast('Imported ' + r.count + ' invoices', 5000);
+        $('#res').innerHTML = '<div style="margin-top:12px"><div class="big">Imported ' + r.count + ' invoices</div><div class="muted">Highest number ' + r.max +
           (r.bumped ? '. Next invoice number moved to ' + esc(C.formatNumber(S.invoicePrefix, S.nextInvoiceNo, S.numberDigits)) : '') + '</div></div>';
       } catch (e) { toast('Import failed: ' + e.message, 5000); }
     };
